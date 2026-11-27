@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d19">
+    <title>3 2 1 FOOTBALL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="app">
+
+    <div class="stadium-light"></div>
+
+    <!-- HER EKRANDA GÖRÜNEN COIN -->
+    <div class="coin-display">
+        <span>🪙</span>
+        <span id="coinCount">0</span>
+    </div>
+
+    <!-- ANA MENÜ -->
+    <header class="logo" id="gameLogo">
+        <div class="numbers">3 2 1</div>
+        <div class="football-title">
+            F<span class="ball-letter">O</span>OTBALL
+        </div>
+        <div class="subtitle">THE FOOTBALL CHALLENGE</div>
+    </header>
+
+    <section class="main-menu" id="mainMenu">
+        <button class="play-button" onclick="showDifficulties()">PLAY</button>
+
+        <button class="online-button" onclick="onlineComing()">
+            <span class="gamepad">🎮</span>
+            <span>ÇEVRİMİÇİ OYNA</span>
+        </button>
+    </section>
+
+    <!-- ZORLUK -->
+    <section class="difficulty-menu hidden" id="difficultyMenu">
+        <h2>ZORLUK SEÇ</h2>
+        <button class="difficulty easy" onclick="selectDifficulty('Kolay')">KOLAY</button>
+        <button class="difficulty medium" onclick="selectDifficulty('Orta')">ORTA</button>
+        <button class="difficulty hard" onclick="selectDifficulty('Zor')">ZOR</button>
+        <button class="back-button" onclick="goBack()">GERİ</button>
+    </section>
+
+    <!-- MOD SEÇİMİ -->
+    <section class="mode-menu hidden" id="modeMenu">
+        <h2 id="selectedDifficulty">KOLAY</h2>
+        <button class="mode-button ai" onclick="onlineComing()">YAPAY ZEKÂ İLE YARIŞ!</button>
+        <button class="mode-button offline" onclick="startOffline()">ÇEVRİMDIŞI YARIŞ</button>
+        <button class="back-button" onclick="showDifficulties()">GERİ</button>
+    </section>
+
+    <!-- OYUN EKRANI -->
+    <section class="game-screen hidden" id="gameScreen">
+
+        <div class="game-top">
+            <div class="game-label">ORTAK FUTBOLCUYU BUL</div>
+            <div class="level-label" id="levelLabel">KOLAY MOD</div>
+        </div>
+
+        <div class="dice-area" id="diceArea">
+            <div class="dice" id="dice">⚽</div>
+            <p>TAKIMLARI BELİRLEMEK İÇİN</p>
+            <button class="roll-button" onclick="rollDice()">ZARI AT</button>
+        </div>
+
+        <div class="match-area hidden" id="matchArea">
+
+            <div class="teams">
+                <div class="team">
+                    <div class="team-badge" id="team1Badge">RM</div>
+                    <div class="team-name" id="team1Name">REAL MADRID</div>
+                </div>
+
+                <div class="versus">VS</div>
+
+                <div class="team">
+                    <div class="team-badge" id="team2Badge">JUV</div>
+                    <div class="team-name" id="team2Name">JUVENTUS</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>BU İKİ TAKIMDA DA OYNAMIŞ FUTBOLCU KİM?</h3>
+                <p>Ortak futbolcuyu bul ve 20 Coin kazan!</p>
+            </div>
+
+            <div class="answer-area">
+                <input
+                    type="text"
+                    id="answerInput"
+                    placeholder="Futbolcu adını yaz..."
+                    autocomplete="off"
+                    maxlength="50"
+                >
+
+                <button class="answer-button" onclick="checkAnswer()">
+                    CEVABI KONTROL ET
+                </button>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <button class="hint-button" id="hintButton" onclick="useHint()">
+                💡 İPUCU <span>15 🪙</span>
+            </button>
+
+        </div>
+
+        <button class="next-button hidden" id="nextButton" onclick="nextRound()">
+            SONRAKİ SORU →
+        </button>
+
+        <button class="back-button game-back" onclick="exitGame()">
+            MENÜYE DÖN
+        </button>
+
+    </section>
+
+    <footer>3 2 1 FOOTBALL • 2026</footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
